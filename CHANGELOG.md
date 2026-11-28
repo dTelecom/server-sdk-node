@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (2026-11-28)
+
+- Include the Apache License 2.0 text in the installed npm package.
+
 ## 0.4.0 (2026-11-26)
 
 - Pass Cloud’s ordered `fallbackUrls` to `room.connect(wsUrl, token, { fallbackUrls })`. If a node is unreachable, the SDK tries the next distinct endpoint with the same token. An authorization rejection ends the attempt. Existing calls with a single URL still work.

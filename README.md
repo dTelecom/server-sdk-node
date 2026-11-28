@@ -2,6 +2,8 @@
 
 Node.js RTC SDK for dTelecom — join rooms as a WebRTC participant for AI bots.
 
+[![Node RTC checks](https://github.com/dTelecom/server-sdk-node/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/dTelecom/server-sdk-node/actions/workflows/check.yml)
+
 **Documentation:** [docs.dtelecom.org](https://docs.dtelecom.org), see [Server-side media](https://docs.dtelecom.org/guides/server-side-media/) for bots in dTelecom Cloud rooms. The bot joins with a token from your backend (`@dtelecom/server-sdk-js` `createToken`), like any participant.
 
 ## Features
@@ -173,4 +175,4 @@ To run the hosted media test, dispatch **SDK checks** on `main`. Configure the `
 
 ## License
 
-Apache-2.0
+[Apache License 2.0](LICENSE)

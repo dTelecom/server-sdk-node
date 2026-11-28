@@ -21,4 +21,5 @@ if [[ "${2:-}" == live ]]; then
   cp "$root/test-support/browser-call.mjs" ./
 fi
 npm install --engine-strict --no-audit --no-fund "${packages[@]}"
+cmp "$root/LICENSE" node_modules/@dtelecom/server-sdk-node/LICENSE
 node check-package.mjs
