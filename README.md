@@ -13,7 +13,7 @@ Node.js RTC SDK for dTelecom — join rooms as a WebRTC participant for AI bots.
 - **Audio send** — publish PCM16 audio as Opus (from TTS or any source)
 - **Data channels** — send/receive messages via reliable or lossy channels
 - **Pure TypeScript WebRTC** — uses [werift](https://github.com/shinyoshiaki/werift-webrtc) (no native WebRTC deps)
-- **Opus codec** — [opusscript](https://github.com/abalabahaha/opusscript) (libopus compiled to WASM; nothing to build at install)
+- **Opus codec** — libopus compiled to WASM (the build from [opusscript](https://github.com/abalabahaha/opusscript), through the SDK's own binding; nothing to build at install)
 
 ## Quick start with an echo bot
 

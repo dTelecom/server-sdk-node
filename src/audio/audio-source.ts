@@ -19,6 +19,7 @@ export class AudioSource {
   readonly channels: number;
 
   private encoder: OpusEncoder | null = null;
+  private destroyed = false;
   private track: MediaStreamTrack | null = null;
 
   // Buffer for accumulating samples to form exact 20ms frames
@@ -83,6 +84,8 @@ export class AudioSource {
    * and sent to the track for RTP transmission.
    */
   async captureFrame(frame: AudioFrame): Promise<void> {
+    // A destroyed source stays silent: creating a new encoder here would leave one that nothing frees.
+    if (this.destroyed) return;
     // Lazy-init encoder at input sample rate — libopus handles resampling internally
     if (!this.encoder) {
       this.encoder = new OpusEncoder(this.sampleRate, this.channels);
@@ -120,8 +123,9 @@ export class AudioSource {
     }
   }
 
-  /** Release encoder resources */
+  /** Release encoder resources. Frames captured afterwards are dropped. */
   destroy(): void {
+    this.destroyed = true;
     if (this.encoder) {
       this.encoder.destroy();
       this.encoder = null;

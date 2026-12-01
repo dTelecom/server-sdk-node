@@ -1,34 +1,21 @@
 /**
- * Opus decoder using opusscript (WASM).
+ * Opus decoder: libopus compiled to WASM (the build shipped in the opusscript package, through the SDK's own
+ * binding in opus-wasm.ts).
  *
  * @discordjs/opus v0.9.0 segfaults when decoding SILK or hybrid mode
  * Opus frames (TOC configs < 16). WebRTC browsers switch to these modes
- * when bitrate estimation drops below ~52kbps. opusscript (WASM) handles
- * all Opus modes correctly and cannot segfault. The encoder uses opusscript too.
+ * when bitrate estimation drops below ~52kbps. The WASM build handles
+ * all Opus modes correctly and cannot segfault. The encoder uses it too.
  */
 
 import { createLogger } from '../utils/logger';
 import { OPUS_SAMPLE_RATE, OPUS_FRAME_SIZE } from './opus-encoder';
+import { OpusCodec } from './opus-wasm';
 
 const log = createLogger('OpusDecoder');
 
-let OpusDecoderClass: any = null;
-
-function getOpusDecoder(): any {
-  if (!OpusDecoderClass) {
-    try {
-      OpusDecoderClass = require('opusscript');
-    } catch {
-      throw new Error(
-        'opusscript is required for Opus decoding. Install it: npm install opusscript',
-      );
-    }
-  }
-  return OpusDecoderClass;
-}
-
 export class OpusDecoder {
-  private decoder: any;
+  private decoder: OpusCodec | null;
   private readonly channels: number;
 
   /**
@@ -42,8 +29,7 @@ export class OpusDecoder {
     }
     this.channels = channels;
 
-    const Decoder = getOpusDecoder();
-    this.decoder = new Decoder(sampleRate, channels);
+    this.decoder = new OpusCodec(sampleRate, channels);
 
     log.debug(`Created Opus decoder: ${sampleRate}Hz, ${channels}ch`);
   }
@@ -54,6 +40,7 @@ export class OpusDecoder {
    * @returns PCM16 samples as Buffer (OPUS_FRAME_SIZE * channels * 2 bytes)
    */
   decode(opus: Buffer): Buffer {
+    if (!this.decoder) throw new Error('Opus decoder destroyed');
     return this.decoder.decode(opus);
   }
 
@@ -78,9 +65,7 @@ export class OpusDecoder {
 
   /** Clean up resources */
   destroy(): void {
-    if (this.decoder && typeof this.decoder.delete === 'function') {
-      this.decoder.delete();
-    }
+    this.decoder?.free();
     this.decoder = null;
   }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 (2026-12-01)
+
+- Fixed memory corruption when one process handles more than one call. Every Opus encoder and decoder read and wrote its audio outside its own memory, in a heap that all of them share, so two overlapping calls could damage each other's codec state: `Opus encode failed` with `Encode error: Bad argument` or `Aborted()` after `celt … assertion failed`, `memory access out of bounds`, distorted audio, and in the worst case a process that stopped answering. The cause was the JavaScript wrapper of the `opusscript` package; the SDK now uses that package's libopus build through its own binding, and the audio it produces is byte for byte the same. Upgrade if your process ever runs two calls at once.
+- Packets longer than 30 ms (40, 60 and 120 ms) now decode within the decoder's own memory, and codecs keep working after the shared heap grows (about 150 codecs alive at once).
+- `AudioSource`: frames captured after `destroy()` (or after the track was stopped or unpublished) are dropped. Before, such a frame created a new encoder that was never freed. Create a new `AudioSource` to publish again.
+- `opusscript` is pinned to 0.1.1, the build the binding was written for.
+
 ## 0.4.1 (2026-11-28)
 
 - Include the Apache License 2.0 text in the installed npm package.
