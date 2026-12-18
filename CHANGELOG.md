@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.3 (2026-12-18)
+
+- Fixed participant display names on join and during updates. The SDK now reads the name from field 9 of the dTelecom protocol. A participant can change or clear their display name without changing their identity.
+- Raised the minimum versions of `protobufjs` to 7.6.6 and `ws` to 8.23.2 to address security advisories. Update your lockfile when upgrading the SDK.
+
 ## 0.4.2 (2026-12-01)
 
 - Fixed memory corruption when one process handles more than one call. Every Opus encoder and decoder read and wrote its audio outside its own memory, in a heap that all of them share, so two overlapping calls could damage each other's codec state: `Opus encode failed` with `Encode error: Bad argument` or `Aborted()` after `celt … assertion failed`, `memory access out of bounds`, distorted audio, and in the worst case a process that stopped answering. The cause was the JavaScript wrapper of the `opusscript` package; the SDK now uses that package's libopus build through its own binding, and the audio it produces is byte for byte the same. Upgrade if your process ever runs two calls at once.
