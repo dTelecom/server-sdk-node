@@ -169,7 +169,9 @@ node --env-file=.env --import tsx examples/send-audio.ts --room audio-demo --inp
 
 ## CI and live verification
 
-`SDK checks` runs lint, tests and a build on Node 22.14.0 and 24.x. It installs the resulting npm tarball in an empty consumer project and checks the Opus encoder. To repeat the package check locally, run `npm ci && npm run build`, then `bash test-support/prepare-consumer.sh "$(mktemp -d)"`.
+The published SDK supports Node 22 and later. To build from source, use Node 22.18+ on the 22.x line or 24.11+ on the 24.x line. The development tools have a higher minimum than the SDK.
+
+`SDK checks` runs lint, tests and a build on Node 22.x and 24.x. Each job installs its npm tarball in a fresh consumer project and exercises the Opus encoder. The Node 22 job switches to 22.14.0 for the consumer check. To repeat the package check locally, run `npm ci && npm run build`, then `bash test-support/prepare-consumer.sh "$(mktemp -d)"`.
 
 To run the hosted media test, dispatch **SDK checks** on `main`. Configure the `sdk-live-tests` GitHub environment with `DTELECOM_CLOUD_URL`, `DTELECOM_API_KEY` and `DTELECOM_API_SECRET` from a Cloud project with WebRTC balance. Chromium publishes a 640 Hz tone to a unique room. The test checks received RTP and the frequency of the decoded echo. The job disconnects the participants after the call.
 

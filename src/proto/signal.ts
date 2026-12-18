@@ -588,7 +588,7 @@ const ParticipantInfo_decode = (reader: _m0.Reader, length: number): Participant
       case 4: msg.tracks.push(TrackInfo_decode(reader, reader.uint32())); break;
       case 5: msg.metadata = reader.string(); break;
       case 6: msg.joinedAt = reader.int64() as unknown as number; break;
-      case 7: msg.name = reader.string(); break;
+      case 9: msg.name = reader.string(); break;
       case 10: msg.version = reader.uint32(); break;
       case 11: {
         const pEnd = reader.pos + reader.uint32();
