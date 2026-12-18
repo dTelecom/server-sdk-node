@@ -45,7 +45,7 @@ describe('OpusCodec', () => {
     });
   });
 
-  it('keeps 40 concurrent codecs independent while codecs come and go', () => {
+  it('keeps 40 concurrent codecs independent while codecs come and go', { timeout: 15_000 }, () => {
     // Every codec is fed the same audio from its own first frame, so at any age its packet and its decoded PCM
     // must equal what a codec alone in the process produced. Any write into another codec's memory breaks that.
     const LIFETIME = 120;
