@@ -26,7 +26,7 @@
     "opusscript": "0.1.1",
     "protobufjs": "^7.6.6",
     "werift": "0.27.0",
-    "ws": "^8.23.2"
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@types/ws": "^8.5.13",
