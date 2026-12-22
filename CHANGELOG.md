@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 (Unreleased)
+
+- Raised the minimum version of `ws` to 8.23.4 to address two denial-of-service vulnerabilities. Refresh your lockfile and run `npm ls ws` to verify the version used by this SDK.
+
 ## 0.4.3 (2026-12-18)
 
 - Fixed participant display names on join and during updates. The SDK now reads the name from field 9 of the dTelecom protocol. A participant can change or clear their display name without changing their identity.
